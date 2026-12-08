@@ -1,0 +1,56 @@
+{
+  "_comment": "Sanitized canvas Seedream 5.5 create POST body shape (2026-12-08). URLs/cid fake. Real capture: task GET original_input_args + UI pricing + OpenAPI Seedreamseedream55Request. Ref images hang as input_args.image: string[] (not Wan image_list).",
+  "cid": "00000000-0000-4000-8000-000000000001",
+  "project_id": "EXAMPLE_PROJECT_ID",
+  "generator_name": "seedream/seedream-5-5",
+  "input_args": {
+    "prompt": "短测提示词：参考图站姿不变，仅轻微调整光线。",
+    "aspect_ratio": "9:16",
+    "resolution": "1.5K",
+    "width": 1152,
+    "height": 2048,
+    "image": [
+      "https://a.lovart.ai/artifacts/user/EXAMPLE_REF.png"
+    ],
+    "original_unit_data": {
+      "generator_name": "seedream/seedream-5-5",
+      "generatorName": "seedream/seedream-5-5",
+      "prompt": "短测提示词：参考图站姿不变，仅轻微调整光线。",
+      "ratio": "9:16",
+      "rawValue": "16:9",
+      "icon": [
+        16,
+        9
+      ],
+      "width": 1152,
+      "height": 2048,
+      "w": 1152,
+      "h": 2048,
+      "configWidth": 1152,
+      "configHeight": 2048,
+      "isFixedRatio": true,
+      "isAdaptiveSize": false,
+      "image": [
+        {
+          "url": "https://a.lovart.ai/artifacts/user/EXAMPLE_REF.png",
+          "type": "image",
+          "width": 1152,
+          "height": 2048,
+          "format": "image/png",
+          "fileSize": 12345
+        }
+      ],
+      "resolution": "1.5K",
+      "quality": "medium",
+      "count": 1,
+      "source_image": [],
+      "style_image": [],
+      "subject_image": [],
+      "fillColor": "#e6e6e6",
+      "name": "图像生成器 1",
+      "title": "Image Generator"
+    }
+  },
+  "_pricing_note": "9:16·1.5K base_price=3 + image_count_surcharge=1 per ref (field=image). Free account gate: balance >= price + margin.",
+  "_artifact_note": "Completed task artifacts[]: {type:image, content:https://a.lovart.ai/artifacts/generator/….png}"
+}

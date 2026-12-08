@@ -16,10 +16,10 @@ cd grok-bot-lovart
 
 | 路径 | 用途 |
 |------|------|
-| `bin/` | 画布 Wan 批量入口、纯请求、选号、拷 Mac、防 cookie、画布 Chrome |
+| `bin/` | 画布 Wan 批量、画布 Seedream 5.5 纯请求出图、选号、拷 Mac、防 cookie、画布 Chrome |
 | `lovart-auto/` | 每日积分到账程序化扫号（CDP + supercronic） |
-| `docs/` | 双扣根因备忘、`CANVAS-GATE.template.md`、`DISPATCH-ROUNDS.md`、`batch-forward.template.md` |
-| `docs/SUBMIT-DEFAULTS.md` | 出图默认 Seedream 5.5。CLI 视频与画布 Wan 仍以本文件正文为准 |
+| `docs/` | 双扣根因备忘、`画布Seedream-5.5-纯请求.md`、`CANVAS-GATE.template.md`、`DISPATCH-ROUNDS.md`、`batch-forward.template.md` |
+| `docs/SUBMIT-DEFAULTS.md` | 出图默认 Seedream 5.5：画布纯请求；Agent CLI 工具已不可用。CLI 视频与画布 Wan 仍以正文为准 |
 | `docs/skills/lovart-seedance.md` | 静图提交摘录（Seedream 5.5）。CLI 视频规则仍以本文件正文为准 |
 | `examples/wan-canvas-batch.example.json` | 画布 Wan 批量 manifest 示例（占位邮箱，默认 dry-run） |
 | `examples/image-default.example.json` | 出图默认：Seedream 5.5（无账号、无密钥、不发起生成） |
@@ -37,7 +37,9 @@ cd grok-bot-lovart
 
 ## 出图默认（2026-11-13）
 
-封面、线稿、画中画静图等静图默认模型是 **Seedream 5.5**，工具名 `generate_image_seedream_v5_5`。出图用免费号；充值号只出视频。CLI 视频默认保持 Seedance 2.5（`generate_video_seedance_v2_5`）。画布默认保持 Wan 3.0。
+封面、线稿、画中画静图等静图默认模型是 **Seedream 5.5**，工具名 `generate_image_seedream_v5_5`。出图用免费号；充值号只出视频。CLI 视频默认保持 Seedance 2.5（`generate_video_seedance_v2_5`）。画布视频默认保持 Wan 3.0。
+
+Agent CLI 工具 `generate_image_seedream_v5_5` 已平台 TOOL_FAILED。静图出图走下一节画布纯请求。下列 CLI 参数保留为旧请求对照。
 
 ```bash
 --prefer-models '{"IMAGE":["generate_image_seedream_v5_5"]}' \
@@ -103,6 +105,19 @@ Chrome 切 Profile 只用 `lovart-canvas-chrome.sh`。每次操作前跑 `lovart
 10. `lovart-wan-pure-master.sh` — ensure → prep → pick → token → sign → upload → 可选的一次 create → finish  
 
 配套：`lovart-wan-parse-task-id.cjs`、`lovart-wan-ledger-close.cjs`。旧 sign-and-create 入口应 `exit 99`。详见 `docs/wan-double-create-2026-10-31.md`。
+
+## 画布 Seedream 5.5 出图纯请求
+
+手段优先级：**纯请求 → CDP → computerUse**。出图只用免费号。入口 `bin/lovart-seedream-pure-image.sh`，默认 **dry-run**（组 body、写 `GATE.json`，不 POST create）。真 create 必须同时 `--no-dry-run --allow-create-once`。细则 `docs/画布Seedream-5.5-纯请求.md`，样例 `docs/seedream-canvas-create-sample.json`。
+
+计费只走已有的 `lovart-wan-create-once.cjs`：`lovart-seedream-submit-once.cjs` 同进程调用 `lovart-wan-sign-headers.cjs` 后只交一次。token 用 `lovart-wan-extract-token.cjs`。不要设置 `model_params.fast=true`。
+
+```bash
+bin/lovart-seedream-pure-image.sh \
+  --profile N --project-id PROJECT \
+  --prompt '短测' --aspect 9:16 --resolution 1.5K \
+  --staging /tmp/seedream-demo --dry-run
+```
 
 ## 防 Cookie（纯 bash，禁止 LLM 巡检）
 
