@@ -1,5 +1,9 @@
 {
-  "note": "出图默认参数示例。没有账号、邮箱或密钥。本文件不发起登录、生成或计费。",
+  "note": "出图默认参数示例。没有账号、邮箱或密钥。本文件不发起登录、生成或计费。Agent CLI 工具已 TOOL_FAILED；现行出图是画布纯请求 bin/lovart-seedream-pure-image.sh（seedream/seedream-5-5），默认 dry-run，真 create 须 --no-dry-run --allow-create-once。",
+  "canvas_image_generator": "seedream/seedream-5-5",
+  "canvas_pure_request_entry": "bin/lovart-seedream-pure-image.sh",
+  "canvas_pure_request_doc": "docs/画布Seedream-5.5-纯请求.md",
+  "agent_cli_status": "TOOL_FAILED",
   "effective": "2026-11-13",
   "task": "image",
   "display_name": "Seedream 5.5",

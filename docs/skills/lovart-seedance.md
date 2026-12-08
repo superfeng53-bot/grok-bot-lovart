@@ -4,6 +4,8 @@
 
 封面、线稿、画中画静图默认 **Seedream 5.5**，工具名 `generate_image_seedream_v5_5`。出图用免费号；充值号只出视频。
 
+Agent CLI 的 `generate_image_seedream_v5_5` 已平台 TOOL_FAILED。现行静图是画布纯请求：`bin/lovart-seedream-pure-image.sh`（默认 dry-run；真 create 须 `--no-dry-run --allow-create-once`）。细则 [`docs/画布Seedream-5.5-纯请求.md`](../画布Seedream-5.5-纯请求.md)。下列 CLI 参数只保留旧请求对照。
+
 ```bash
 --prefer-models '{"IMAGE":["generate_image_seedream_v5_5"]}' \
 --include-tools generate_image_seedream_v5_5 \
